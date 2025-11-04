@@ -1,97 +1,266 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🚀 React Native 学习项目
 
-# Getting Started
+一个完整的 React Native 学习项目，通过实战案例循序渐进地学习 RN 开发。
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 📱 项目功能
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### ✅ 已完成功能
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+1. **用户认证**
+   - 登录功能
+   - Token 存储
+   - 登录状态持久化
 
-```sh
-# Using npm
+2. **用户管理**
+   - 用户列表展示
+   - 用户详情查看
+   - 下拉刷新
+
+3. **待办事项（Todo）** 🆕
+   - 添加待办事项
+   - 标记完成/未完成
+   - 删除待办事项
+   - 数据持久化存储
+   - 统计信息展示
+
+---
+
+## 🛠️ 技术栈
+
+- **框架**: React Native 0.82
+- **语言**: TypeScript
+- **导航**: React Navigation 6.x
+- **状态管理**: React Hooks (useState, useEffect, useCallback)
+- **网络请求**: Axios
+- **本地存储**: AsyncStorage
+- **UI**: React Native 原生组件
+
+---
+
+## 📦 安装依赖
+
+```bash
+# 安装 npm 依赖
+npm install
+
+# iOS 安装 CocoaPods 依赖
+cd ios && pod install && cd ..
+```
+
+---
+
+## 🚀 运行项目
+
+```bash
+# 启动 Metro Bundler
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# 运行 iOS（需要 macOS 和 Xcode）
 npm run ios
 
-# OR using Yarn
-yarn ios
+# 运行 Android（需要 Android Studio）
+npm run android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📁 项目结构
 
-## Step 3: Modify your app
+```
+RnPractice/
+├── src/
+│   ├── components/        # 公共组件
+│   ├── navigation/        # 导航配置
+│   │   └── AppNavigator.tsx
+│   ├── screens/          # 页面组件
+│   │   ├── LoginScreen.tsx
+│   │   ├── UserListScreen.tsx
+│   │   ├── UserDetailScreen.tsx
+│   │   └── TodoListScreen.tsx  🆕
+│   ├── services/         # API 服务
+│   │   └── api.ts
+│   └── utils/           # 工具函数
+│       ├── storage.ts
+│       └── todoStorage.ts  🆕
+├── docs/                # 学习文档
+│   └── 01-Todo功能学习指南.md
+├── App.tsx              # 应用入口
+├── LEARNING_PATH.md     # 完整学习路径
+└── package.json
+```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 📚 学习路径
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+本项目设计了一个完整的学习路径，从基础到进阶，共 4 个阶段 12+ 个需求：
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### 🎯 第一阶段：UI 组件与交互（当前）
+- ✅ **需求 1.1**：Todo 待办事项功能 
+- ⏳ **需求 1.2**：用户列表搜索与筛选
+- ⏳ **需求 1.3**：个人中心页面
 
-## Congratulations! :tada:
+### 🎯 第二阶段：高级交互与动画
+- ⏳ **需求 2.1**：添加动画效果
+- ⏳ **需求 2.2**：图表统计页面
+- ⏳ **需求 2.3**：消息通知功能
 
-You've successfully run and modified your React Native App. :partying_face:
+### 🎯 第三阶段：性能优化与原生集成
+- ⏳ **需求 3.1**：性能优化实战
+- ⏳ **需求 3.2**：相机与相册功能
+- ⏳ **需求 3.3**：离线优先架构
 
-### Now what?
+### 🎯 第四阶段：生产级应用
+- ⏳ **需求 4.1**：全局状态管理
+- ⏳ **需求 4.2**：国际化与多语言
+- ⏳ **需求 4.3**：完整的电商 Demo
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+详细内容请查看 [LEARNING_PATH.md](./LEARNING_PATH.md)
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 📖 学习文档
 
-# Learn More
+每个需求都配有详细的学习指南：
 
-To learn more about React Native, take a look at the following resources:
+- [01-Todo功能学习指南](./docs/01-Todo功能学习指南.md) ✅
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+## 🎯 当前学习重点
+
+### Todo 功能核心知识点：
+
+1. **状态管理**
+   - useState 的使用
+   - 状态更新的最佳实践
+
+2. **生命周期**
+   - useEffect 的依赖管理
+   - 副作用的清理
+
+3. **列表渲染**
+   - FlatList 的核心 API
+   - 列表性能优化
+
+4. **数据持久化**
+   - AsyncStorage 的使用
+   - JSON 序列化与反序列化
+
+5. **用户交互**
+   - 触摸事件处理
+   - Alert 弹窗
+   - 键盘管理
+
+6. **TypeScript**
+   - 接口定义
+   - 类型安全
+
+---
+
+## 💡 使用提示
+
+### 测试 Todo 功能：
+
+1. 启动应用并登录（任意用户名密码）
+2. 点击"📝 待办事项"按钮
+3. 尝试以下操作：
+   - 输入文本并点击"添加"
+   - 点击待办项切换完成状态
+   - 长按待办项删除
+   - 关闭应用重新打开，数据依然存在
+
+### 学习建议：
+
+1. 📖 先阅读 `docs/01-Todo功能学习指南.md`
+2. 🔍 仔细阅读代码注释，理解每行代码的作用
+3. 🧪 尝试修改代码，观察效果变化
+4. ✍️ 完成学习指南中的练习任务
+5. 🤔 思考如何优化和改进
+
+---
+
+## 🐛 调试技巧
+
+### 查看日志
+```bash
+# iOS 日志
+npx react-native log-ios
+
+# Android 日志
+npx react-native log-android
+```
+
+### 开发者菜单
+- iOS: `Cmd + D`
+- Android: `Cmd + M` 或摇晃设备
+
+### 常用调试工具
+- React DevTools
+- Flipper
+- Chrome DevTools
+
+---
+
+## 📝 代码规范
+
+本项目遵循以下规范：
+
+- ✅ 使用 TypeScript 进行类型检查
+- ✅ 函数和变量采用驼峰命名
+- ✅ 组件使用 PascalCase 命名
+- ✅ 文件名与组件名保持一致
+- ✅ 合理使用注释说明复杂逻辑
+- ✅ 遵循 ESLint 规则
+
+---
+
+## 🤝 学习交流
+
+遇到问题？
+
+1. 先查看学习文档
+2. 查阅官方文档
+3. 搜索相关问题
+4. 思考解决方案
+5. 实践验证想法
+
+---
+
+## 📚 推荐资源
+
+### 官方文档
+- [React Native 官方文档](https://reactnative.dev/)
+- [React Native 中文文档](https://reactnative.cn/)
+- [React 官方文档](https://react.dev/)
+
+### 学习资源
+- [Awesome React Native](https://github.com/jondot/awesome-react-native)
+- [React Native Express](http://www.reactnativeexpress.com/)
+- [React Native 示例](https://reactnative.dev/showcase)
+
+### 组件库
+- [React Native Elements](https://reactnativeelements.com/)
+- [NativeBase](https://nativebase.io/)
+- [React Native Paper](https://reactnativepaper.com/)
+
+---
+
+## 📄 许可
+
+MIT License - 仅供学习使用
+
+---
+
+## 🎉 开始学习
+
+准备好了吗？让我们开始 React Native 的学习之旅！
+
+1. 确保项目能正常运行
+2. 打开 `docs/01-Todo功能学习指南.md` 开始学习
+3. 完成基础练习
+4. 准备进入下一个需求
+
+**Happy Coding! 🚀**
