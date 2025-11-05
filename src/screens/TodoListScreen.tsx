@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import { saveTodos, getTodos } from '../utils/todoStorage';
 
+import {useFocusEffect} from '@react-navigation/native';
+
 // Todo 项的类型定义
 export interface TodoItem {
   id: string;
@@ -24,6 +26,21 @@ export default function TodoListScreen() {
   const [todos, setTodos] = useState<TodoItem[]>([]);
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(true);
+
+  // 使用 useFocusEffect 监听屏幕焦点变化
+  // 必须使用 useCallback 包裹，避免每次渲染时重新创建回调
+  useFocusEffect(
+    useCallback(() => {
+      console.log('TodoListScreen 获得焦点');
+      // 可以在这里执行需要在获得焦点时运行的操作
+      // 例如：重新加载数据、刷新状态等
+      
+      return () => {
+        console.log('TodoListScreen 失去焦点');
+        // 可以在这里执行清理操作
+      };
+    }, []) // 依赖项数组：如果回调中使用了外部变量，需要添加到这里
+  );
 
   // 组件挂载时加载数据
   useEffect(() => {

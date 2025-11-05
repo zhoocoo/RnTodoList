@@ -1,21 +1,36 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/AppNavigator';
+import { type RootStackParamList } from '../navigation/Index';
 import { getUserList } from '../services/api';
 import { removeToken } from '../utils/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
 
 type UserListScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'UserList'>;
 
-export default  function UserListScreen({ navigation }: { navigation: UserListScreenNavigationProp }) {
+export default  function UserListScreen() {
+  const navigation = useNavigation<UserListScreenNavigationProp>();
   const [userList, setUserList] = useState([]);
   const [loading, setLoading] = useState(true);
-  AsyncStorage.getItem('loginUsername').then(value => {
+  AsyncStorage.getItem('loginUsername').then(() => {
     navigation.setOptions({
-      title: `用户列表 - ${value}`,
+      title: `用户列表`,
     });
   });
+
+  useEffect(() => {
+    const unsubscribe = navigation.addListener('focus', () => {
+      console.log('UserListScreen 获得焦点');
+    });
+    return unsubscribe;
+  }, [navigation]);
+
+  useEffect(() => {
+    return navigation.addListener('blur', () => {
+      console.log('UserListScreen 失去焦点');
+    });
+  }, [navigation]);
 
   // 加载用户列表
   useEffect(() => {
@@ -59,20 +74,6 @@ export default  function UserListScreen({ navigation }: { navigation: UserListSc
   return (
     <>
       <View style={styles.container}>
-        {/* 顶部按钮区 */}
-        <View style={styles.headerButtons}>
-          <TouchableOpacity 
-            style={[styles.headerBtn, styles.todoBtn]} 
-            onPress={() => navigation.navigate('TodoList')}
-          >
-            <Text style={styles.headerBtnText}>📝 待办事项</Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={[styles.headerBtn, styles.logoutBtn]} onPress={handleLogout}>
-            <Text style={styles.headerBtnText}>退出登录</Text>
-          </TouchableOpacity>
-        </View>
-        
         <FlatList
           data={userList}
           renderItem={renderUserItem}
