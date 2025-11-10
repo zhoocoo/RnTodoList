@@ -4,11 +4,15 @@
   "private": true,
   "scripts": {
     "android": "react-native run-android",
+    "android:port": "react-native run-android --port 8088",
     "ios": "react-native run-ios",
+    "ios:port": "react-native run-ios --port 8088",
     "lint": "eslint .",
     "start": "react-native start",
+    "start:port": "react-native start --port 8088",
     "test": "jest",
-    "devtools": "react-devtools && adb reverse tcp:8081 tcp:8081"
+    "devtools": "react-devtools && adb reverse tcp:8081 tcp:8081",
+    "devtools:port": "react-devtools && adb reverse tcp:8088 tcp:8088"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",
@@ -18,6 +22,9 @@
     "@react-navigation/native": "^7.1.19",
     "@react-navigation/native-stack": "^7.6.2",
     "axios": "^1.13.1",
+    "expo": "^54.0.22",
+    "expo-modules-core": "^3.0.24",
+    "expo-secure-store": "^15.0.7",
     "react": "19.1.1",
     "react-native": "0.82.1",
     "react-native-safe-area-context": "^5.6.2",
